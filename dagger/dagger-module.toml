@@ -1,0 +1,5 @@
+name = "infra"
+
+[entrypoint]
+kind = "dang"
+source = "./sdk/entrypoint"
