@@ -69,7 +69,10 @@ class Infra:
 
     @check
     @function
-    async def check_all(self, repo: Directory) -> str:
+    async def check_all(
+        self,
+        repo: Annotated[Directory, DefaultPath(".")],
+    ) -> None:
         """
         Orchestrates Terraform Validate, TFLint, and Checkov in parallel
         across all infrastructure layers (base & layer0).
@@ -89,8 +92,5 @@ class Infra:
 
         results = await asyncio.gather(*tasks)
 
-        report = []
         for label, output in zip(labels, results):
-            report.append(f"=== {label}: PASSED ===\n{output.strip()}")
-
-        return "\n\n".join(report)
+            print(f"=== {label}: PASSED ===\n{output.strip()}\n")
