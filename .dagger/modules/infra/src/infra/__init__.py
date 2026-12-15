@@ -68,6 +68,7 @@ class Infra:
         )
 
     @check
+    @function
     async def check_all(self, repo: Directory) -> str:
         """
         Orchestrates Terraform Validate, TFLint, and Checkov in parallel

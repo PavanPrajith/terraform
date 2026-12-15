@@ -7,6 +7,7 @@ type ModuleTypes {
         .withFunction(
           function("check_all", typeDef.withKind(TypeDefKind.STRING_KIND))
             .withDescription("Orchestrates Terraform Validate, TFLint, and Checkov in parallel\nacross all infrastructure layers (base & layer0).")
+            .withCheck
             .withArg("repo", typeDef.withObject("Directory"), description: "A directory.")
         )
         .withFunction(
