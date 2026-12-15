@@ -11,7 +11,7 @@ class Infra:
     async def tf_validate(self, repo: Directory, layer: str) -> str:
         """Runs terraform fmt and validate in the official HashiCorp image."""
         client = core()
-        plugin_cache = client.cache_volume("tf-plugin-cache")
+        plugin_cache = client.cache_volume(f"tf-plugin-cache-{layer}")
 
         return await (
             client.container()
@@ -30,7 +30,7 @@ class Infra:
     async def lint(self, repo: Directory, layer: str) -> str:
         """Runs TFLint in its official container without installing Go/TFLint locally."""
         client = core()
-        tflint_cache = client.cache_volume("tflint-plugin-cache")
+        tflint_cache = client.cache_volume(f"tflint-plugin-cache-{layer}")
 
         return await (
             client.container()

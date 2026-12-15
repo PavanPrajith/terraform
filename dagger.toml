@@ -1,19 +1,13 @@
 [modules.python-sdk]
-source = "dagger.io/sdk/python"
+source = "github.com/dagger/python-sdk"
 
 [sdks.python]
 module = "python-sdk"
 
 [modules.infra]
+source = ".dagger/modules/infra"
 main = true
-source = "dagger"
 
-[sdks.python.scopes.dagger]
+[sdks.python.scopes.".dagger/modules/infra"]
 is-module = true
 name = "infra"
-
-[modules.ruff]
-source = "dagger.io/python/ruff"
-
-[modules.uv]
-source = "dagger.io/python/uv"
