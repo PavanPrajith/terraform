@@ -8,7 +8,7 @@ type ModuleTypes {
           function("check_all", typeDef.withOptional(true).withKind(TypeDefKind.VOID_KIND))
             .withDescription("Orchestrates Terraform Validate, TFLint, and Checkov in parallel\nacross all infrastructure layers (base & layer0).")
             .withCheck
-            .withArg("repo", typeDef.withObject("Directory"), defaultPath: ".")
+            .withArg("repo", typeDef.withObject("Directory"), defaultPath: "../../..")
         )
         .withFunction(
           function("lint", typeDef.withKind(TypeDefKind.STRING_KIND))

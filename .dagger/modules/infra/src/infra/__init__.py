@@ -72,7 +72,7 @@ class Infra:
     @function
     async def check_all(
         self,
-        repo: Annotated[Directory, DefaultPath(".")],
+        repo: Annotated[Directory, DefaultPath("../../..")],
     ) -> None:
         """
         Orchestrates Terraform Validate, TFLint, and Checkov in parallel
