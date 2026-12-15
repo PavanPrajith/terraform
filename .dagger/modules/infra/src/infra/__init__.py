@@ -1,5 +1,6 @@
 import asyncio
-from dagger import check, function, object_type
+from typing import Annotated
+from dagger import DefaultPath, check, function, object_type
 from dagger_clients.core import Directory, core
 
 LAYERS = ["base", "layer0"]
