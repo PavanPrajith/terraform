@@ -1,5 +1,5 @@
 import asyncio
-from dagger import function, object_type
+from dagger import check, function, object_type
 from dagger_clients.core import Directory, core
 
 LAYERS = ["base", "layer0"]
@@ -67,7 +67,7 @@ class Infra:
             .stdout()
         )
 
-    @function
+    @check
     async def check_all(self, repo: Directory) -> str:
         """
         Orchestrates Terraform Validate, TFLint, and Checkov in parallel
